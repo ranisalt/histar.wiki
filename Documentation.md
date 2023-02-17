@@ -2,16 +2,25 @@
 
 ## Table of contents
 
+### References
+
+- [every](#every)
+- [head](#head)
+
 ### Functions
 
 - [all](#all)
 - [any](#any)
 - [chunk](#chunk)
 - [compact](#compact)
+- [compress](#compress)
+- [concat](#concat)
+- [count](#count)
+- [countBy](#countby)
+- [cycle](#cycle)
 - [drop](#drop)
 - [dropWhile](#dropwhile)
 - [enumerate](#enumerate)
-- [every](#every)
 - [fill](#fill)
 - [filter](#filter)
 - [find](#find)
@@ -25,7 +34,7 @@
 - [flatten](#flatten)
 - [flattenDeep](#flattendeep)
 - [flattenDepth](#flattendepth)
-- [head](#head)
+- [groupBy](#groupby)
 - [includes](#includes)
 - [indexOf](#indexof)
 - [initial](#initial)
@@ -41,7 +50,9 @@
 - [rangeRight](#rangeright)
 - [reduce](#reduce)
 - [reject](#reject)
+- [repeat](#repeat)
 - [some](#some)
+- [starMap](#starmap)
 - [sum](#sum)
 - [tail](#tail)
 - [take](#take)
@@ -50,6 +61,18 @@
 - [without](#without)
 - [zip](#zip)
 - [zipWith](#zipwith)
+
+## References
+
+### every
+
+Renames and re-exports [all](#all)
+
+___
+
+### head
+
+Renames and re-exports [first](#first)
 
 ## Functions
 
@@ -95,7 +118,7 @@ Returns `true` if all elements pass the predicate check,
 
 #### Defined in
 
-[every.ts:21](https://github.com/ranisalt/histar/blob/c693436/src/every.ts#L21)
+[every.ts:21](https://github.com/ranisalt/histar/blob/19f4089/src/every.ts#L21)
 
 ___
 
@@ -136,7 +159,7 @@ Returns `true` if any element passes the predicate check, else
 
 #### Defined in
 
-[some.ts:16](https://github.com/ranisalt/histar/blob/c693436/src/some.ts#L16)
+[some.ts:16](https://github.com/ranisalt/histar/blob/19f4089/src/some.ts#L16)
 
 ___
 
@@ -179,7 +202,7 @@ Returns the new iterable of chunks.
 
 #### Defined in
 
-[chunk.ts:22](https://github.com/ranisalt/histar/blob/c693436/src/chunk.ts#L22)
+[chunk.ts:22](https://github.com/ranisalt/histar/blob/19f4089/src/chunk.ts#L22)
 
 ___
 
@@ -217,7 +240,207 @@ Returns the new iterable of filtered values.
 
 #### Defined in
 
-[filter.ts:62](https://github.com/ranisalt/histar/blob/c693436/src/filter.ts#L62)
+[compact.ts:15](https://github.com/ranisalt/histar/blob/19f4089/src/compact.ts#L15)
+
+___
+
+### compress
+
+▸ **compress**<`T`\>(`iterable`, `selectors`): `IterableIterator`<`T`\>
+
+Creates an iterator that filters elements from `iterable` returning only
+those that have a corresponding element in `selectors` that evaluates to
+true. Stops when either `iterable` or `selectors` have been exhausted.
+
+**`Example`**
+
+```ts
+[...compress([1, 2, 3, 4, 5], [true, false, true, false, true])]
+// => [1, 3, 5]
+```
+
+#### Type parameters
+
+| Name | Description |
+| :------ | :------ |
+| `T` | The type of the elements in the iterable. |
+
+#### Parameters
+
+| Name | Type | Description |
+| :------ | :------ | :------ |
+| `iterable` | `Iterable`<`T`\> | The iterable to iterate over. |
+| `selectors` | `Iterable`<`boolean`\> | The selectors to filter with. |
+
+#### Returns
+
+`IterableIterator`<`T`\>
+
+Returns the new mapped iterable.
+
+#### Defined in
+
+[compress.ts:19](https://github.com/ranisalt/histar/blob/19f4089/src/compress.ts#L19)
+
+___
+
+### concat
+
+▸ **concat**<`T`\>(`...iterables`): `Generator`<`T`\>
+
+Creates an iterator that returns elements from the first iterable until it is
+exhausted, then proceeds to the next iterable, until all of the `iterables`
+are exhausted. Used for treating consecutive sequences as a single sequence.
+
+**Note:** you can emulate Python's chain.from_iterable() by spreading an
+  iterable of iterables to this function.
+
+**`Example`**
+
+```ts
+[...concat([1, 2, 3], [4, 5, 6])]
+// => [1, 2, 3, 4, 5, 6]
+```
+
+#### Type parameters
+
+| Name | Description |
+| :------ | :------ |
+| `T` | The type of the elements in the iterables. |
+
+#### Parameters
+
+| Name | Type | Description |
+| :------ | :------ | :------ |
+| `...iterables` | `Iterable`<`T`\>[] | The iterables to concat. |
+
+#### Returns
+
+`Generator`<`T`\>
+
+Returns the new concatenated iterable.
+
+#### Defined in
+
+[concat.ts:17](https://github.com/ranisalt/histar/blob/19f4089/src/concat.ts#L17)
+
+___
+
+### count
+
+▸ **count**<`T`\>(`iterable`): `Record`<`T`, `number`\>
+
+Creates an iterator that groups consecutive elements of the given iterable.
+
+**`Example`**
+
+```ts
+count([1, 1, 2, 3, 3, 3, 4, 4, 5])
+// => [[1, 2], [2, 1], [3, 3], [4, 2], [5, 1]]
+```
+
+#### Type parameters
+
+| Name | Type | Description |
+| :------ | :------ | :------ |
+| `T` | extends `string` \| `number` \| `symbol` | The type of the elements in the iterable. |
+
+#### Parameters
+
+| Name | Type | Description |
+| :------ | :------ | :------ |
+| `iterable` | `Iterable`<`T`\> | The iterable to group. |
+
+#### Returns
+
+`Record`<`T`, `number`\>
+
+Returns each element of the iterable with the number of consecutive
+  elements that are equal to it.
+
+#### Defined in
+
+[count.ts:15](https://github.com/ranisalt/histar/blob/19f4089/src/count.ts#L15)
+
+___
+
+### countBy
+
+▸ **countBy**<`T`, `U`\>(`iterable`, `iteratee`): `Record`<`U`, `number`\>
+
+Creates an iterator that groups consecutive elements of the given iterable.
+The `iteratee` is a function computing a key value for each element.
+
+**`Example`**
+
+```ts
+countBy([1, 1, 2, 2, 3, 3, 3, 4, 4, 5], (x) => x < 3)
+// => { false: 7, true: 3 }
+```
+
+#### Type parameters
+
+| Name | Type | Description |
+| :------ | :------ | :------ |
+| `T` | `T` | The type of the elements in the iterable. |
+| `U` | extends `string` \| `number` \| `symbol` | - |
+
+#### Parameters
+
+| Name | Type | Description |
+| :------ | :------ | :------ |
+| `iterable` | `Iterable`<`T`\> | The iterable to group. |
+| `iteratee` | (`element`: `T`) => `U` |  |
+
+#### Returns
+
+`Record`<`U`, `number`\>
+
+Returns each element of the iterable with the number of consecutive
+  elements that are equal to it.
+
+#### Defined in
+
+[count-by.ts:17](https://github.com/ranisalt/histar/blob/19f4089/src/count-by.ts#L17)
+
+___
+
+### cycle
+
+▸ **cycle**<`T`\>(`iterable`): `Generator`<`T`\>
+
+Creates an iterator returning elements from `iterable` and saving a copy of
+each. When `iterable` is exhausted, return elements from the saved copy.
+Repeats indefinitely.
+
+**`Example`**
+
+```ts
+[...cycle([1, 2, 3])]
+// => [1, 2, 3, 1, 2, 3, 1, 2, 3, ...] (infinite)
+```
+
+#### Type parameters
+
+| Name | Description |
+| :------ | :------ |
+| `T` | The type of the elements in the iterable. |
+
+#### Parameters
+
+| Name | Type | Description |
+| :------ | :------ | :------ |
+| `iterable` | `Iterable`<`T`\> | The iterable to cycle through. |
+
+#### Returns
+
+`Generator`<`T`\>
+
+Returns the new iterator.
+
+#### Defined in
+
+[cycle.ts:14](https://github.com/ranisalt/histar/blob/19f4089/src/cycle.ts#L14)
 
 ___
 
@@ -264,7 +487,7 @@ Returns the slice of `iterable`.
 
 #### Defined in
 
-[drop-while.ts:63](https://github.com/ranisalt/histar/blob/c693436/src/drop-while.ts#L63)
+[drop.ts:24](https://github.com/ranisalt/histar/blob/19f4089/src/drop.ts#L24)
 
 ___
 
@@ -310,7 +533,7 @@ Returns the slice of `iterable`.
 
 #### Defined in
 
-[drop-while.ts:21](https://github.com/ranisalt/histar/blob/c693436/src/drop-while.ts#L21)
+[drop-while.ts:21](https://github.com/ranisalt/histar/blob/19f4089/src/drop-while.ts#L21)
 
 ___
 
@@ -356,53 +579,7 @@ Returns an iterable of tuples, where the first element is the index
 
 #### Defined in
 
-[enumerate.ts:21](https://github.com/ranisalt/histar/blob/c693436/src/enumerate.ts#L21)
-
-___
-
-### every
-
-▸ **every**<`T`\>(`iterable`, `predicate`): `boolean`
-
-Checks if `predicate` returns truthy for **all** elements of `iterable`.
-Iteration is stopped once `predicate` returns falsey. The predicate is
-invoked with three arguments: (value, index, iterable).
-
-**Note:** This method returns `true` for
-[empty iterables](https://en.wikipedia.org/wiki/Empty_set) because
-[everything is true](https://en.wikipedia.org/wiki/Vacuous_truth) of
-elements of empty iterables.
-
-**`Example`**
-
-```ts
-every([true, 1, null, 'yes'], Boolean)
-// => false
-```
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of the elements in the iterable. |
-
-#### Parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `iterable` | `Iterable`<`T`\> | The iterable to iterate over. |
-| `predicate` | (`element`: `T`) => `boolean` |  |
-
-#### Returns
-
-`boolean`
-
-Returns `true` if all elements pass the predicate check,
-  else `false`.
-
-#### Defined in
-
-[every.ts:21](https://github.com/ranisalt/histar/blob/c693436/src/every.ts#L21)
+[enumerate.ts:21](https://github.com/ranisalt/histar/blob/19f4089/src/enumerate.ts#L21)
 
 ___
 
@@ -450,7 +627,7 @@ Returns the filled iterable.
 
 #### Defined in
 
-[fill.ts:23](https://github.com/ranisalt/histar/blob/c693436/src/fill.ts#L23)
+[fill.ts:23](https://github.com/ranisalt/histar/blob/19f4089/src/fill.ts#L23)
 
 ___
 
@@ -499,7 +676,7 @@ Returns the new filtered iterable.
 
 #### Defined in
 
-[filter.ts:23](https://github.com/ranisalt/histar/blob/c693436/src/filter.ts#L23)
+[filter.ts:23](https://github.com/ranisalt/histar/blob/19f4089/src/filter.ts#L23)
 
 ▸ **filter**<`T`, `S`\>(`iterable`, `predicate`): `Generator`<`S`, `any`, `unknown`\>
 
@@ -545,7 +722,7 @@ Returns the new filtered iterable.
 
 #### Defined in
 
-[filter.ts:31](https://github.com/ranisalt/histar/blob/c693436/src/filter.ts#L31)
+[filter.ts:31](https://github.com/ranisalt/histar/blob/19f4089/src/filter.ts#L31)
 
 ___
 
@@ -577,7 +754,7 @@ Returns the matched element, else `undefined`.
 
 #### Defined in
 
-[find.ts:10](https://github.com/ranisalt/histar/blob/c693436/src/find.ts#L10)
+[find.ts:10](https://github.com/ranisalt/histar/blob/19f4089/src/find.ts#L10)
 
 ___
 
@@ -616,7 +793,7 @@ Returns the index of the found element, else `-1`.
 
 #### Defined in
 
-[find-index.ts:14](https://github.com/ranisalt/histar/blob/c693436/src/find-index.ts#L14)
+[find-index.ts:14](https://github.com/ranisalt/histar/blob/19f4089/src/find-index.ts#L14)
 
 ___
 
@@ -659,7 +836,7 @@ Returns the matched element, else `undefined`.
 
 #### Defined in
 
-[find-last.ts:15](https://github.com/ranisalt/histar/blob/c693436/src/find-last.ts#L15)
+[find-last.ts:15](https://github.com/ranisalt/histar/blob/19f4089/src/find-last.ts#L15)
 
 ___
 
@@ -708,7 +885,7 @@ Returns the index of the found element, else `-1`.
 
 #### Defined in
 
-[find-last-index.ts:21](https://github.com/ranisalt/histar/blob/c693436/src/find-last-index.ts#L21)
+[find-last-index.ts:21](https://github.com/ranisalt/histar/blob/19f4089/src/find-last-index.ts#L21)
 
 ___
 
@@ -752,7 +929,7 @@ Returns the first element of `iterable`.
 
 #### Defined in
 
-[head.ts:16](https://github.com/ranisalt/histar/blob/c693436/src/head.ts#L16)
+[head.ts:16](https://github.com/ranisalt/histar/blob/19f4089/src/head.ts#L16)
 
 ___
 
@@ -799,7 +976,7 @@ Returns the new flattened iterable.
 
 #### Defined in
 
-[flat-map.ts:50](https://github.com/ranisalt/histar/blob/c693436/src/flat-map.ts#L50)
+[flat-map.ts:22](https://github.com/ranisalt/histar/blob/19f4089/src/flat-map.ts#L22)
 
 ___
 
@@ -845,7 +1022,7 @@ Returns the new flattened iterable.
 
 #### Defined in
 
-[flat-map.ts:76](https://github.com/ranisalt/histar/blob/c693436/src/flat-map.ts#L76)
+[flat-map-deep.ts:20](https://github.com/ranisalt/histar/blob/19f4089/src/flat-map-deep.ts#L20)
 
 ___
 
@@ -892,7 +1069,7 @@ Returns the new flattened iterable.
 
 #### Defined in
 
-[flat-map.ts:22](https://github.com/ranisalt/histar/blob/c693436/src/flat-map.ts#L22)
+[flat-map-depth.ts:22](https://github.com/ranisalt/histar/blob/19f4089/src/flat-map-depth.ts#L22)
 
 ___
 
@@ -933,7 +1110,7 @@ Returns the new flattened iterable.
 
 #### Defined in
 
-[flatten.ts:61](https://github.com/ranisalt/histar/blob/c693436/src/flatten.ts#L61)
+[flatten.ts:15](https://github.com/ranisalt/histar/blob/19f4089/src/flatten.ts#L15)
 
 ___
 
@@ -974,7 +1151,7 @@ Returns the new flattened iterable.
 
 #### Defined in
 
-[flatten.ts:46](https://github.com/ranisalt/histar/blob/c693436/src/flatten.ts#L46)
+[flatten-deep.ts:16](https://github.com/ranisalt/histar/blob/19f4089/src/flatten-deep.ts#L16)
 
 ___
 
@@ -1021,28 +1198,22 @@ Returns the new flattened iterable.
 
 #### Defined in
 
-[flatten.ts:20](https://github.com/ranisalt/histar/blob/c693436/src/flatten.ts#L20)
+[flatten-depth.ts:20](https://github.com/ranisalt/histar/blob/19f4089/src/flatten-depth.ts#L20)
 
 ___
 
-### head
+### groupBy
 
-▸ **head**<`T`\>(`iterable`): `undefined` \| `T`
+▸ **groupBy**<`T`, `U`\>(`iterable`, `iteratee`): `IterableIterator`<[`U`, `T`[]]\>
 
-Gets the first element of `iterable`.
-
-**`See`**
-
-[last](#last)
+Creates an iterator that groups consecutive elements of the given iterable.
+The `iteratee` is a function computing a key value for each element.
 
 **`Example`**
 
 ```ts
-head([1, 2, 3])
-// => 1
-
-head([])
-// => undefined
+[...groupBy([1, 1, 2, 2, 3, 3, 3, 4, 4, 5], (x) => x < 3)]
+// => [[1, 7], [4, 3]]
 ```
 
 #### Type parameters
@@ -1050,22 +1221,25 @@ head([])
 | Name | Description |
 | :------ | :------ |
 | `T` | The type of the elements in the iterable. |
+| `U` | - |
 
 #### Parameters
 
 | Name | Type | Description |
 | :------ | :------ | :------ |
-| `iterable` | `Iterable`<`T`\> | The iterable to query. |
+| `iterable` | `Iterable`<`T`\> | The iterable to group. |
+| `iteratee` | (`element`: `T`) => `U` |  |
 
 #### Returns
 
-`undefined` \| `T`
+`IterableIterator`<[`U`, `T`[]]\>
 
-Returns the first element of `iterable`.
+Returns each element of the iterable with the number of consecutive
+  elements that are equal to it.
 
 #### Defined in
 
-[head.ts:16](https://github.com/ranisalt/histar/blob/c693436/src/head.ts#L16)
+[group-by.ts:15](https://github.com/ranisalt/histar/blob/19f4089/src/group-by.ts#L15)
 
 ___
 
@@ -1106,7 +1280,7 @@ Returns `true` if `value` is found, else `false`.
 
 #### Defined in
 
-[find-index.ts:66](https://github.com/ranisalt/histar/blob/c693436/src/find-index.ts#L66)
+[includes.ts:18](https://github.com/ranisalt/histar/blob/19f4089/src/includes.ts#L18)
 
 ___
 
@@ -1145,7 +1319,7 @@ Returns the index of the matched value, else `-1`.
 
 #### Defined in
 
-[find-index.ts:48](https://github.com/ranisalt/histar/blob/c693436/src/find-index.ts#L48)
+[index-of.ts:16](https://github.com/ranisalt/histar/blob/19f4089/src/index-of.ts#L16)
 
 ___
 
@@ -1182,7 +1356,7 @@ Returns the slice of `iterable`.
 
 #### Defined in
 
-[initial.ts:11](https://github.com/ranisalt/histar/blob/c693436/src/initial.ts#L11)
+[initial.ts:11](https://github.com/ranisalt/histar/blob/19f4089/src/initial.ts#L11)
 
 ___
 
@@ -1219,7 +1393,7 @@ Returns the last element of `iterable`.
 
 #### Defined in
 
-[last.ts:12](https://github.com/ranisalt/histar/blob/c693436/src/last.ts#L12)
+[last.ts:12](https://github.com/ranisalt/histar/blob/19f4089/src/last.ts#L12)
 
 ___
 
@@ -1258,7 +1432,7 @@ Returns the index of the matched value, else `-1`.
 
 #### Defined in
 
-[find-last-index.ts:56](https://github.com/ranisalt/histar/blob/c693436/src/find-last-index.ts#L56)
+[last-index-of.ts:16](https://github.com/ranisalt/histar/blob/19f4089/src/last-index-of.ts#L16)
 
 ___
 
@@ -1300,7 +1474,7 @@ Returns the new mapped iterable.
 
 #### Defined in
 
-[map.ts:15](https://github.com/ranisalt/histar/blob/c693436/src/map.ts#L15)
+[map.ts:15](https://github.com/ranisalt/histar/blob/19f4089/src/map.ts#L15)
 
 ___
 
@@ -1337,7 +1511,7 @@ Returns the maximum value.
 
 #### Defined in
 
-[max.ts:43](https://github.com/ranisalt/histar/blob/c693436/src/max.ts#L43)
+[max.ts:14](https://github.com/ranisalt/histar/blob/19f4089/src/max.ts#L14)
 
 ___
 
@@ -1380,7 +1554,7 @@ Returns the maximum value.
 
 #### Defined in
 
-[max.ts:20](https://github.com/ranisalt/histar/blob/c693436/src/max.ts#L20)
+[max-by.ts:20](https://github.com/ranisalt/histar/blob/19f4089/src/max-by.ts#L20)
 
 ___
 
@@ -1417,7 +1591,7 @@ Returns the minimum value.
 
 #### Defined in
 
-[min.ts:43](https://github.com/ranisalt/histar/blob/c693436/src/min.ts#L43)
+[min.ts:14](https://github.com/ranisalt/histar/blob/19f4089/src/min.ts#L14)
 
 ___
 
@@ -1460,7 +1634,7 @@ Returns the minimum value.
 
 #### Defined in
 
-[min.ts:20](https://github.com/ranisalt/histar/blob/c693436/src/min.ts#L20)
+[min-by.ts:20](https://github.com/ranisalt/histar/blob/19f4089/src/min-by.ts#L20)
 
 ___
 
@@ -1503,7 +1677,7 @@ Returns the nth element of `iterable`.
 
 #### Defined in
 
-[nth.ts:21](https://github.com/ranisalt/histar/blob/c693436/src/nth.ts#L21)
+[nth.ts:21](https://github.com/ranisalt/histar/blob/19f4089/src/nth.ts#L21)
 
 ___
 
@@ -1564,7 +1738,7 @@ Returns the range of numbers.
 
 #### Defined in
 
-[range.ts:51](https://github.com/ranisalt/histar/blob/c693436/src/range.ts#L51)
+[range.ts:51](https://github.com/ranisalt/histar/blob/19f4089/src/range.ts#L51)
 
 ___
 
@@ -1620,7 +1794,7 @@ Returns the range of numbers.
 
 #### Defined in
 
-[range.ts:138](https://github.com/ranisalt/histar/blob/c693436/src/range.ts#L138)
+[range-right.ts:37](https://github.com/ranisalt/histar/blob/19f4089/src/range-right.ts#L37)
 
 ___
 
@@ -1668,7 +1842,7 @@ Returns the accumulated value.
 
 #### Defined in
 
-[reduce.ts:26](https://github.com/ranisalt/histar/blob/c693436/src/reduce.ts#L26)
+[reduce.ts:26](https://github.com/ranisalt/histar/blob/19f4089/src/reduce.ts#L26)
 
 ▸ **reduce**<`T`, `Result`\>(`iterable`, `iteratee`, `initialValue`): `Result`
 
@@ -1714,7 +1888,7 @@ Returns the accumulated value.
 
 #### Defined in
 
-[reduce.ts:36](https://github.com/ranisalt/histar/blob/c693436/src/reduce.ts#L36)
+[reduce.ts:36](https://github.com/ranisalt/histar/blob/19f4089/src/reduce.ts#L36)
 
 ___
 
@@ -1758,7 +1932,45 @@ Returns the new filtered iterable.
 
 #### Defined in
 
-[filter.ts:83](https://github.com/ranisalt/histar/blob/c693436/src/filter.ts#L83)
+[reject.ts:21](https://github.com/ranisalt/histar/blob/19f4089/src/reject.ts#L21)
+
+___
+
+### repeat
+
+▸ **repeat**<`T`\>(`element`, `n?`): `Generator`<`T`, `any`, `unknown`\>
+
+Creates an iterable of `n` elements, where each element is `element`.
+
+**`Example`**
+
+```ts
+[...repeat('a', 3)]
+// => ['a', 'a', 'a']
+```
+
+#### Type parameters
+
+| Name | Description |
+| :------ | :------ |
+| `T` | The type of the elements in the iterable. |
+
+#### Parameters
+
+| Name | Type | Default value | Description |
+| :------ | :------ | :------ | :------ |
+| `element` | `T` | `undefined` | The element to repeat. |
+| `n` | `number` | `Number.MAX_SAFE_INTEGER` | The number of times to repeat the element. |
+
+#### Returns
+
+`Generator`<`T`, `any`, `unknown`\>
+
+Returns the iterable of repeated elements.
+
+#### Defined in
+
+[repeat.ts:15](https://github.com/ranisalt/histar/blob/19f4089/src/repeat.ts#L15)
 
 ___
 
@@ -1799,7 +2011,52 @@ Returns `true` if any element passes the predicate check, else
 
 #### Defined in
 
-[some.ts:16](https://github.com/ranisalt/histar/blob/c693436/src/some.ts#L16)
+[some.ts:16](https://github.com/ranisalt/histar/blob/19f4089/src/some.ts#L16)
+
+___
+
+### starMap
+
+▸ **starMap**<`T`, `U`\>(`iterable`, `predicate`): `Generator`<`U`, `any`, `unknown`\>
+
+Creates an iterable that computes the function using arguments obtained from
+the iterable. Used instead of `map` when argument parameters are already
+grouped in tuples from a single iterable (when the data has been
+"pre-zipped").
+
+**`See`**
+
+[map](#map) [zip](#zip)
+
+**`Example`**
+
+```ts
+
+```
+
+#### Type parameters
+
+| Name |
+| :------ |
+| `T` |
+| `U` |
+
+#### Parameters
+
+| Name | Type | Description |
+| :------ | :------ | :------ |
+| `iterable` | `Iterable`<`Iterable`<`T`\>\> | The iterable to iterate over. |
+| `predicate` | (...`args`: `T`[]) => `U` |  |
+
+#### Returns
+
+`Generator`<`U`, `any`, `unknown`\>
+
+Returns the new mapped iterable.
+
+#### Defined in
+
+[star-map.ts:15](https://github.com/ranisalt/histar/blob/19f4089/src/star-map.ts#L15)
 
 ___
 
@@ -1830,7 +2087,7 @@ Returns the sum.
 
 #### Defined in
 
-[sum.ts:14](https://github.com/ranisalt/histar/blob/c693436/src/sum.ts#L14)
+[sum.ts:14](https://github.com/ranisalt/histar/blob/19f4089/src/sum.ts#L14)
 
 ▸ **sum**(`iterable`, `start`): `bigint`
 
@@ -1858,7 +2115,7 @@ Returns the sum.
 
 #### Defined in
 
-[sum.ts:15](https://github.com/ranisalt/histar/blob/c693436/src/sum.ts#L15)
+[sum.ts:15](https://github.com/ranisalt/histar/blob/19f4089/src/sum.ts#L15)
 
 ▸ **sum**(`iterable`): `undefined` \| `number`
 
@@ -1885,7 +2142,7 @@ Returns the sum.
 
 #### Defined in
 
-[sum.ts:16](https://github.com/ranisalt/histar/blob/c693436/src/sum.ts#L16)
+[sum.ts:16](https://github.com/ranisalt/histar/blob/19f4089/src/sum.ts#L16)
 
 ▸ **sum**(`iterable`, `start`): `number`
 
@@ -1913,7 +2170,7 @@ Returns the sum.
 
 #### Defined in
 
-[sum.ts:17](https://github.com/ranisalt/histar/blob/c693436/src/sum.ts#L17)
+[sum.ts:17](https://github.com/ranisalt/histar/blob/19f4089/src/sum.ts#L17)
 
 ▸ **sum**(`iterable`): `undefined` \| `string`
 
@@ -1940,7 +2197,7 @@ Returns the sum.
 
 #### Defined in
 
-[sum.ts:18](https://github.com/ranisalt/histar/blob/c693436/src/sum.ts#L18)
+[sum.ts:18](https://github.com/ranisalt/histar/blob/19f4089/src/sum.ts#L18)
 
 ▸ **sum**(`iterable`, `start`): `string`
 
@@ -1968,7 +2225,7 @@ Returns the sum.
 
 #### Defined in
 
-[sum.ts:19](https://github.com/ranisalt/histar/blob/c693436/src/sum.ts#L19)
+[sum.ts:19](https://github.com/ranisalt/histar/blob/19f4089/src/sum.ts#L19)
 
 ___
 
@@ -2005,7 +2262,7 @@ Returns the slice of `iterable`.
 
 #### Defined in
 
-[drop-while.ts:77](https://github.com/ranisalt/histar/blob/c693436/src/drop-while.ts#L77)
+[tail.ts:14](https://github.com/ranisalt/histar/blob/19f4089/src/tail.ts#L14)
 
 ___
 
@@ -2052,7 +2309,7 @@ Returns the slice of `iterable`.
 
 #### Defined in
 
-[take-while.ts:62](https://github.com/ranisalt/histar/blob/c693436/src/take-while.ts#L62)
+[take.ts:24](https://github.com/ranisalt/histar/blob/19f4089/src/take.ts#L24)
 
 ___
 
@@ -2101,7 +2358,7 @@ Returns the slice of `iterable`.
 
 #### Defined in
 
-[take-while.ts:24](https://github.com/ranisalt/histar/blob/c693436/src/take-while.ts#L24)
+[take-while.ts:24](https://github.com/ranisalt/histar/blob/19f4089/src/take-while.ts#L24)
 
 ___
 
@@ -2143,7 +2400,7 @@ Returns the iterable of results.
 
 #### Defined in
 
-[times.ts:20](https://github.com/ranisalt/histar/blob/c693436/src/times.ts#L20)
+[times.ts:20](https://github.com/ranisalt/histar/blob/19f4089/src/times.ts#L20)
 
 ___
 
@@ -2182,7 +2439,7 @@ Returns the new iterable of filtered values.
 
 #### Defined in
 
-[without.ts:16](https://github.com/ranisalt/histar/blob/c693436/src/without.ts#L16)
+[without.ts:16](https://github.com/ranisalt/histar/blob/19f4089/src/without.ts#L16)
 
 ___
 
@@ -2227,7 +2484,7 @@ Returns the new array of grouped elements.
 
 #### Defined in
 
-[zip-with.ts:58](https://github.com/ranisalt/histar/blob/c693436/src/zip-with.ts#L58)
+[zip.ts:19](https://github.com/ranisalt/histar/blob/19f4089/src/zip.ts#L19)
 
 ___
 
@@ -2274,4 +2531,4 @@ Returns the new array of grouped elements.
 
 #### Defined in
 
-[zip-with.ts:19](https://github.com/ranisalt/histar/blob/c693436/src/zip-with.ts#L19)
+[zip-with.ts:19](https://github.com/ranisalt/histar/blob/19f4089/src/zip-with.ts#L19)
